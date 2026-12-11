@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Supprimer une personne</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Supprimer une personne</h1>
+
+    <!-- Envoi en POST vers /deletePerson (slides 121 et 131-132) -->
+    <form action="/deletePerson" method="post" id="formDelete">
+        <label for="id">ID :</label>
+        <input type="number" id="id" name="id" min="1" required>
+
+        <div class="buttons">
+            <button type="submit" id="btnSupprimer">Supprimer</button>
+            <a href="/" id="btnAnnuler" class="button">Annuler</a>
+        </div>
+    </form>
+</body>
+</html>

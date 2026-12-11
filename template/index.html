@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title> Gestion des personnes</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Liste des personnes</h1>
+
+    
+    <table id="tablePersons">
+        <thead>
+            <tr>
+                <th>Sél.</th>
+                <th>Numéro</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Points</th>
+            </tr>
+        </thead>
+        <tbody>
+            <
+            {% for p in persons %}
+            <tr>
+                <td><input type="checkbox" class="selectLine"></td>
+                <td>{{ loop.index }}</td>
+                <td>{{ p.nom }}</td>
+                <td>{{ p.prenom }}</td>
+                <td>{{ p.points }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    
+    <div id="resume">
+        Nombre de lignes : <span id="nbLignes">{{ lignes }}</span> |
+        Total des points : <span id="totalPoints">{{ points }}</span>
+    </div>
+
+    
+    <div id="controls">
+        <form action="/formAdd" method="get">
+            <button type="submit" id="btnAjouter">Ajouter</button>
+        </form>
+        <form action="/formDelete" method="get">
+            <button type="submit" id="btnSupprimer">Supprimer</button>
+        </form>
+        <form action="/dataJson" method="get">
+            <button type="submit" id="btnConsole">Console Tableau</button>
+        </form>
+    </div>
+</body>
+</html>

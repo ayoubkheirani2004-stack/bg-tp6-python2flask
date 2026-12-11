@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Console Tableau</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Données JSON</h1>
+
+    
+        <!-- Le filtre Jinja "tojson" transforme le dictionnaire Python (persons, lignes, points) en JSON (slides 33 et 128). -->
+    <pre id="jsonData">{{ data | tojson(indent=2) }}</pre>
+
+    <a href="/" id="btnRetour" class="button">Retour</a>
+
+    <!-- Les données JSON sont placées dans une balise non exécutée (slide 128) -->
+<script type="application/json" id="donnees">{{ data | tojson }}</script>
+
+<script>
+    "use strict";
+    // On lit le JSON puis on l'envoie dans la console (F12 > Console)
+    const data = JSON.parse(document.getElementById("donnees").textContent);
+    console.log(data);
+</script>
+</body>
+</html>
